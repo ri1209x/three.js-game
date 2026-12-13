@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 221" fill="#fffdf7">
+  <title>Tokyo 2047</title>
+  <defs>
+    <path id="o" fill-rule="evenodd" d="M15 0h57l13 13v76l-15 15H13L0 91V15ZM33 22l-4 4v52l4 4h19l4-4V26l-4-4Z"/>
+  </defs>
+  <g transform="translate(35.2) skewX(-9)">
+    <path d="M0 0h80v24H55v80H25V24H0z"/>
+    <use href="#o" x="84"/>
+    <path d="M175 0h29v41l24-41h32l-31 48 30 56h-34l-21-44v44h-29z"/>
+    <path d="M261 0h30l14 38 14-38h30l-30 65v39h-30V65z"/>
+    <use href="#o" x="347"/>
+    <g transform="translate(0 111)">
+      <path d="M0 15 15 0h76l13 13v37L91 63 33 75v11h71v24H0V69l12-13 59-13V28l-4-4H37l-4 4v10H0z"/>
+      <path fill-rule="evenodd" d="M125 0h75l14 14v81l-15 15h-75l-14-14V15ZM148 24l-5 5v52l5 5h28l5-5V29l-5-5Z"/>
+      <path d="M259 0h34l-39 63h34V33h31v30h12v23h-12v24h-32V86h-68V65z"/>
+      <path d="M331 0h101v24l-45 86h-37l47-86h-66z"/>
+    </g>
+  </g>
+</svg>

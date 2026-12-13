@@ -1,0 +1,13 @@
+東京 2047 ｜ NIGHTSHIFT
+
+3D models, signs and music adapted from 東京 2047 ｜ 夜明け前.
+Sky adapted from Belfast Sunset (Pure Sky), Poly Haven, CC0.
+Dimitrios Savva, Greg Zaal and Jarod Guest
+https://polyhaven.com/a/belfast_sunset_puresky
+
+Moon billboard from NASA Scientific Visualization Studio, CGI Moon Kit.
+NASA/GSFC/Arizona State University. Visualization by Ernie Wright.
+https://svs.gsfc.nasa.gov/4720/
+
+Raster lettering on the signs uses Noto Sans CJK, Noto Serif CJK, DejaVu and Liberation.
+The user interface uses Barlow and Barlow Condensed.

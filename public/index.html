@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ri1209x — TOKYO 2047 NIGHTSHIFT</title>
+  <meta name="description" content="ri1209xのポートフォリオ。2047年、夜明け前の東京を走る3Dドライブゲームと、同じ街を描いた短編映像、ゲーム内ラジオの音楽。">
+  <meta name="theme-color" content="#0a0c13">
+  <link rel="icon" href="assets/ri.svg">
+  <link rel="preload" href="assets/tokyo.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-launch" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="i-game" viewBox="0 0 26 24">
+      <path d="M9.5 5h7c4 0 5.1 1.6 6.2 6.2l1.2 5.4c.8 3.7-2.4 4.9-4.5 2.8L16 16H10l-3.4 3.4C4.5 21.5 1.3 20.3 2 16.6l1.3-5.4C4.4 6.6 5.5 5 9.5 5Z"/>
+      <path d="M6.4 10.6h4m-2-2v4"/><path d="M16 11.7h.15m2.3-2.3h.15" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="5" stroke-linecap="butt"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0m-18 0h4v9H6a3 3 0 0 1-3-3zm18 0h-4v9h1a3 3 0 0 0 3-3z"/></symbol>
+  </defs>
+</svg>
+<div class="showcase" data-project="0">
+  <div class="backdrops" aria-hidden="true">
+    <div class="scene current"><img src="assets/tokyo.webp" fetchpriority="high" alt=""></div>
+    <div class="scene"><img src="assets/dawn.webp" fetchpriority="low" alt=""></div>
+    <div class="scene"><img src="assets/signal.webp" fetchpriority="low" alt=""></div>
+    <canvas id="atmosphere"></canvas>
+  </div>
+  <header class="main-head">
+    <a href="./" class="brand" aria-label="ri1209x" id="home"><img src="assets/ri.svg" alt=""><span>ri1209x</span></a>
+    <nav class="navigation" aria-label="Portfolio">
+      <button data-open="works" class="selected">Works</button>
+      <button data-open="about">About</button>
+      <a href="https://github.com/ri1209x" rel="noopener noreferrer" target="_blank">GitHub <svg><use href="#i-launch"/></svg></a>
+    </nav>
+    <div class="preferences">
+      <button id="sound" aria-pressed="false" aria-label="BGM" type="button">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound <b>Off</b></span>
+      </button>
+      <div class="languages" role="group" aria-label="Language">
+        <button lang="ja" aria-pressed="true" id="jp">JP</button><span>/</span><button lang="en" aria-pressed="false" id="en">EN</button>
+      </div>
+      <button id="menu" data-open="menuPanel" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+  <main class="intro" aria-live="polite" aria-atomic="true">
+    <div class="project">
+      <div class="eyebrow"><span class="speed"></span>Featured Work</div>
+      <h1 class="project-title">
+        <img src="assets/nightshift.svg" alt="Tokyo 2047">
+        <svg class="subtitle" aria-label="Nightshift" viewBox="0 0 434 34" role="img">
+          <text x="1" y="30" textLength="430" lengthAdjust="spacing">NIGHTSHIFT</text>
+        </svg>
+      </h1>
+      <p class="tagline" data-key="gameText"></p>
+      <div class="actions">
+        <button class="primary" data-open="game"><svg><use href="#i-game"/></svg><span data-key="play"></span></button>
+        <button class="secondary" data-open="movie"><span class="round"><svg><use href="#i-play"/></svg></span><span data-key="trailer"></span></button>
+      </div>
+    </div>
+    <div class="project" hidden>
+      <div class="eyebrow"><span class="speed"></span>Short Film</div>
+      <h1 class="project-title other-title"><span>Before</span><span>Dawn</span><small>Tokyo 2047</small></h1>
+      <p class="tagline" data-key="filmText"></p>
+      <div class="actions">
+        <button class="primary" data-open="movie"><svg><use href="#i-play"/></svg><span data-key="watch"></span></button>
+        <button class="secondary" data-open="game"><svg><use href="#i-game"/></svg><span data-key="play"></span></button>
+      </div>
+    </div>
+    <div class="project" hidden>
+      <div class="eyebrow"><span class="speed"></span>Soundtrack</div>
+      <h1 class="project-title other-title"><span>Night</span><span>Radio</span><small>04:47 AM</small></h1>
+      <p class="tagline" data-key="radioText"></p>
+      <div class="actions">
+        <button class="primary" data-open="player"><svg><use href="#i-audio"/></svg><span data-key="listen"></span></button>
+        <button class="secondary" data-open="game"><svg><use href="#i-game"/></svg><span data-key="play"></span></button>
+      </div>
+    </div>
+  </main>
+  <footer class="project-nav">
+    <div class="transport">
+      <div class="arrows">
+        <button class="circle" id="prev" aria-keyshortcuts="ArrowLeft" data-label="prev"><svg><use href="#i-left"/></svg></button>
+        <button class="circle" id="next" aria-keyshortcuts="ArrowRight" data-label="next"><svg><use href="#i-right"/></svg></button>
+      </div>
+      <div class="position" aria-hidden="true"><b id="number">01</b><span class="track"></span><span>03</span></div>
+    </div>
+    <div class="thumbs" role="group" aria-label="Projects">
+      <button data-slide="0" aria-pressed="true" aria-label="Tokyo 2047 Nightshift"><img src="assets/tokyo-small.webp" alt=""></button>
+      <button data-slide="1" aria-pressed="false" aria-label="Before Dawn"><img src="assets/dawn-small.webp" alt=""></button>
+      <button data-slide="2" aria-pressed="false" aria-label="Night Radio"><img src="assets/signal-small.webp" alt=""></button>
+    </div>
+  </footer>
+</div>
+
+<dialog class="sheet" id="works" aria-labelledby="worksTitle">
+  <header class="panel-bar"><h2 id="worksTitle">Works <sup>03</sup></h2><button class="circle" data-close data-label="close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="work-list">
+    <button data-slide="0"><img src="assets/tokyo-small.webp" alt=""><span><small>01 &nbsp; / &nbsp; Game</small>Tokyo 2047 <em>Nightshift</em></span><svg><use href="#i-right"/></svg></button>
+    <button data-slide="1"><img src="assets/dawn-small.webp" alt=""><span><small>02 &nbsp; / &nbsp; Short Film</small>Before Dawn</span><svg><use href="#i-right"/></svg></button>
+    <button data-slide="2"><img src="assets/signal-small.webp" alt=""><span><small>03 &nbsp; / &nbsp; Soundtrack</small>Night Radio</span><svg><use href="#i-right"/></svg></button>
+  </div>
+</dialog>
+<dialog class="sheet" id="about" aria-labelledby="aboutTitle">
+  <header class="panel-bar"><h2 id="aboutTitle">About</h2><button class="circle" data-close data-label="close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="bio">
+    <div class="brand"><img src="assets/ri.svg" alt=""><span>ri1209x</span></div>
+    <p data-key="bio"></p>
+    <a class="account" href="https://github.com/ri1209x" rel="noopener noreferrer" target="_blank">github.com/ri1209x <svg><use href="#i-launch"/></svg></a>
+  </div>
+  <details><summary data-key="credits"></summary>
+    <div class="credits"><p data-key="attribution"></p>
+    <a href="assets/game-credits.txt" target="_blank" rel="noopener">Game credits <svg><use href="#i-launch"/></svg></a>
+    <a href="assets/fonts.txt" target="_blank" rel="noopener">Font licenses <svg><use href="#i-launch"/></svg></a></div>
+  </details>
+</dialog>
+<dialog class="sheet" id="menuPanel" aria-label="Menu">
+  <header class="panel-bar"><div class="brand"><img src="assets/ri.svg" alt=""><span>ri1209x</span></div><button class="circle" data-close data-label="close"><svg><use href="#i-close"/></svg></button></header>
+  <nav class="menu-links">
+    <button data-open="works">Works <svg><use href="#i-right"/></svg></button>
+    <button data-open="about">About <svg><use href="#i-right"/></svg></button>
+    <a href="https://github.com/ri1209x" rel="noopener noreferrer" target="_blank">GitHub <svg><use href="#i-launch"/></svg></a>
+  </nav>
+</dialog>
+<dialog id="game" class="screen" aria-label="Tokyo 2047 Nightshift">
+  <header class="screen-bar">
+    <button data-close><svg><use href="#i-left"/></svg><span data-key="back"></span></button>
+    <span class="screen-title">Tokyo 2047 <em>Nightshift</em></span>
+    <div><button id="help"><svg><use href="#i-game"/></svg><span data-key="help"></span></button><button data-fullscreen data-label="fullscreen"><svg><use href="#i-fullscreen"/></svg></button></div>
+  </header>
+  <div class="game-stage"></div>
+</dialog>
+<dialog class="sheet" id="howto" aria-labelledby="howtoTitle">
+  <header class="panel-bar"><h2 id="howtoTitle" data-key="help"></h2><button class="circle" data-close data-label="close"><svg><use href="#i-close"/></svg></button></header>
+  <p data-key="mission"></p><dl id="controls"></dl><p data-key="touch"></p>
+</dialog>
+<dialog id="movie" class="screen" aria-label="Tokyo 2047 — Before Dawn">
+  <header class="screen-bar">
+    <button data-close><svg><use href="#i-left"/></svg><span data-key="back"></span></button>
+    <span class="screen-title">Before Dawn <em>00:16</em></span>
+    <button data-open="game"><svg><use href="#i-game"/></svg><span data-key="play"></span></button>
+  </header>
+  <div class="projection">
+    <video controls playsinline preload="none" poster="assets/dawn.webp" aria-label="Tokyo 2047">
+      <source src="assets/Tokyo_2047.mp4" type="video/mp4">
+    </video>
+  </div>
+</dialog>
+<dialog id="player" class="screen" aria-label="Night Radio">
+  <header class="screen-bar">
+    <button data-close><svg><use href="#i-left"/></svg><span data-key="back"></span></button>
+    <span class="screen-title">Night Radio <em>04:47</em></span>
+    <button data-fullscreen data-label="fullscreen"><svg><use href="#i-fullscreen"/></svg></button>
+  </header>
+  <section class="radio">
+    <div class="eyebrow"><span class="speed"></span>Tokyo 2047 &nbsp; / &nbsp; OST</div>
+    <h2>Night Radio</h2>
+    <canvas id="spectrum" aria-hidden="true"></canvas>
+    <div class="playback">
+      <button class="circle" id="audio-play" data-label="toggleAudio"><svg><use href="#i-pause"/></svg></button>
+      <span id="time">00:00</span><input type="range" id="seek" data-label="seek" min="0" max="16" value="0" step="0.01"><span>00:16</span>
+    </div>
+  </section>
+</dialog>
+<audio src="assets/radio.mp3" id="music" preload="none" loop></audio>
+</body>
+</html>
